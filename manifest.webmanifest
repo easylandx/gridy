@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/gridy/",
   "name": "Gridy",
   "short_name": "Gridy",
   "description": "Your AI tools in one grid.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/gridy/",
+  "scope": "/gridy/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
