@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<script>
+(function(){try{var m=localStorage.getItem('aigrid-theme');if(m==='amber'||m==='green'){var h=document.documentElement;h.setAttribute('data-theme',m);h.classList.add('mono');document.querySelector('meta[name="theme-color"]').setAttribute('content','#000000');}}catch(e){}})();
+</script>
+<title>Gridy</title>
+<meta name="description" content="Your AI tools in one grid: assistants, app builders, design, coding agents, media generators and hosting.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gridy">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14122b;--cyan:#00b8ff;--violet:#7c3aed;--line:rgba(110,80,220,.14);--tile-a:#fff;--tile-b:#f5f3ff;--bg:#fff;--veil:rgba(255,255,255,.88);--gap:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);min-height:100vh;background-color:var(--bg);
+  background-image:radial-gradient(60% 40% at 15% 0%,rgba(0,184,255,.10),transparent 70%),radial-gradient(55% 40% at 90% 8%,rgba(124,58,237,.10),transparent 70%),linear-gradient(rgba(90,70,200,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(90,70,200,.045) 1px,transparent 1px);
+  background-size:auto,auto,36px 36px,36px 36px;background-attachment:fixed}
+.page{max-width:1020px;margin:0 auto;padding:0 max(clamp(14px,5vw,40px),env(safe-area-inset-left,0px)) max(40px,env(safe-area-inset-bottom,0px))}
+header{position:sticky;top:0;z-index:30;padding:max(12px,env(safe-area-inset-top,0px)) 0 10px}
+header::before{content:"";position:absolute;inset:0 -100vw;z-index:-1;background:var(--veil);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+h1{font-size:34px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:10px}
+h1 .logo{width:40px;height:40px;flex:none}
+h1 b{font-weight:700;color:var(--ink);text-shadow:none}
+.search{display:block;width:100%;max-width:460px;margin:0 auto;height:44px;border-radius:999px;padding:0 20px;font-family:inherit;font-weight:500;font-size:16px;color:var(--ink);
+  border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,var(--cyan),var(--violet)) border-box;box-shadow:0 8px 22px -14px rgba(124,58,237,.55)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--tile-a);color:var(--ink);font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.chip:first-child{margin-left:auto}.chip:last-child{margin-right:auto}
+.chip[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:var(--bg)}
+section{padding-top:24px;scroll-margin-top:170px}
+h2{font-size:17px}
+.sub{font-size:13px;opacity:.65;margin:2px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap)}
+.tile{position:relative;animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*18ms)}
+.cell{position:relative;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 6px;text-decoration:none;color:var(--ink);border-radius:22px;font-size:15px;font-weight:500;line-height:1.15;text-align:center;
+  background:linear-gradient(145deg,var(--tile-a),var(--tile-b));border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(70,50,190,.5);overflow:hidden;isolation:isolate;transition:transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.cell::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(130deg,var(--cyan),var(--violet));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s;pointer-events:none}
+.cell::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(0,184,255,.16),transparent);transform:skewX(-18deg)}
+.ico{position:relative;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.ico i{font-style:normal;font-weight:700;font-size:24px;width:100%;height:100%;display:grid;place-items:center;border-radius:inherit;color:#fff;background:linear-gradient(135deg,var(--cyan),var(--violet))}
+.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7px;border-radius:inherit;background:#fff;opacity:0}
+.ico img.ok{opacity:1}
+.info{position:absolute;top:5px;right:5px;width:30px;height:30px;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;z-index:2}
+.info span{width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;font:700 11px/15px Georgia,serif;opacity:.35}
+.info:hover span{opacity:1;color:var(--violet)}
+@media(hover:hover){.cell:hover{transform:translateY(-4px);box-shadow:0 18px 32px -16px rgba(0,184,255,.55)}.cell:hover::before{opacity:1}.cell:hover::after{left:130%;transition:left .7s}.cell:hover .ico{transform:scale(1.1) rotate(-3deg)}}
+.cell:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.none{text-align:center;padding:50px 0;opacity:.7}
+.bar{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding-top:32px}
+.pill{height:44px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);text-decoration:none;font-family:inherit;font-weight:600;font-size:15px;border:1.5px solid transparent;
+  background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,var(--cyan),var(--violet)) border-box;box-shadow:0 8px 22px -12px rgba(124,58,237,.55)}
+[hidden]{display:none!important}
+dialog{width:calc(100% - 32px);max-width:440px;max-height:85vh;overflow-y:auto;overscroll-behavior:contain;margin:auto;border:1.5px solid transparent;border-radius:24px;padding:24px;color:var(--ink);text-align:center;
+  background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,var(--cyan),var(--violet)) border-box}
+dialog::backdrop{background:rgba(10,8,30,.45);backdrop-filter:blur(3px)}
+dialog p{margin:10px 0 20px;line-height:1.45;font-size:15px}
+dialog div{display:flex;gap:10px;justify-content:center;position:sticky;bottom:-24px;background:var(--bg);margin:0 -10px -24px;padding:12px 0 24px}
+dialog small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin-bottom:4px}
+dialog article{text-align:left}
+dialog h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--violet);border-top:1px solid var(--line);padding-top:12px;margin-bottom:6px}
+dialog article p{margin:0 0 14px;font-size:14px}
+dialog ul{margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.55}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.cell{height:112px;font-size:14px}.ico{width:52px;height:52px}}
+@media(max-width:420px){:root{--gap:9px}.cell{height:104px;font-size:12.5px;border-radius:18px}.ico{width:46px;height:46px}.ico img{padding:5px}}
+html[data-theme="amber"]{--ph:#ffb000;--ph-rgb:255,176,0}
+html[data-theme="green"]{--ph:#3f3;--ph-rgb:51,255,51}
+html.mono{--ink:var(--ph);--cyan:var(--ph);--violet:var(--ph);--line:rgba(var(--ph-rgb),.38);--tile-a:#000;--tile-b:#000;--bg:#000;--veil:rgba(0,0,0,.9);color-scheme:dark;background:#000}
+html.mono body{background-image:linear-gradient(rgba(var(--ph-rgb),.06) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ph-rgb),.06) 1px,transparent 1px);background-size:36px 36px}
+html.mono .cell{text-shadow:0 0 8px rgba(var(--ph-rgb),.45);box-shadow:0 0 16px -10px var(--ph)}
+html.mono .ico i{color:#000;background:var(--ph)}
+html.mono .ico img{filter:grayscale(1) sepia(1) saturate(5) brightness(.95)}
+html[data-theme="green"] .ico img{filter:grayscale(1) sepia(1) saturate(5) hue-rotate(70deg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1><svg viewBox="0 0 256 256" class="logo" aria-hidden="true"><rect width="256" height="256" rx="58" fill="#2563eb"/><g transform="translate(128 128) scale(1) translate(-128 -128)"><g fill="#fff"><rect x="48" y="48" width="74" height="74" rx="24"/><rect x="134" y="48" width="74" height="74" rx="24"/></g><g fill="#1d1d2b"><circle cx="91" cy="79" r="14"/><circle cx="177" cy="79" r="14"/><rect x="48" y="134" width="160" height="74" rx="37"/></g><path d="M96 162Q128 186 160 162" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g></svg><b>Gridy</b></h1>
+    <input class="search" id="q" type="search" placeholder="Search tools, e.g. video, hosting…" aria-label="Search tools" autocomplete="off">
+    <nav class="chips" id="chips" aria-label="Categories"></nav>
+  </header>
+  <main id="main"></main>
+  <p class="none" id="none" hidden>No tools match. Try a shorter word.</p>
+  <div class="bar">
+    <button class="pill" id="theme" type="button">Color</button>
+    <button class="pill" id="sound" type="button" aria-pressed="false">🔇 Sound off</button>
+    <button class="pill" id="install" type="button" hidden>Install app</button>
+    <a class="pill" href="https://easylandx.github.io/gridlink/">GridLink</a>
+  </div>
+</div>
+<dialog id="dlg" aria-labelledby="dName">
+  <small id="dCat"></small><h2 id="dName"></h2><p id="dText"></p>
+  <article id="dMore"><h3>Key features</h3><ul id="dFeat"></ul><h3>Best for</h3><p id="dBest"></p><h3>Tip</h3><p id="dTip"></p></article>
+  <div><a class="pill" id="dGo" target="_blank" rel="noopener">Open</a><button class="pill" type="button" id="dClose">Close</button></div>
+</dialog>
+<script>
+(function(){
+var DATA=[{"id": "assist", "name": "Assistants", "sub": "Copy, code, research and media", "items": [{"n": "Claude", "u": "https://claude.ai/", "d": "claude.ai", "t": "Natural writing, structured documentation and clean single-file HTML/CSS/JS builds.", "a": "Strong for natural writing, structured documentation and clean single-file HTML/CSS/JS builds, plus repo-level agent edits through Claude Code.", "f": ["Long documents, PDFs and images as input", "Artifacts: live previews of pages and small apps", "Projects to keep instructions and files together", "Web search and connectors to other apps"], "b": "Landing page copy, documentation and single-file apps.", "p": "Paste a reference page and say what to keep and what to change."}, {"n": "Claude Code", "u": "https://claude.com/product/claude-code", "d": "claude.com", "t": "Agent that makes repo-level edits to your code.", "a": "Claude's coding agent for repo-level edits: it reads your project, changes files and runs commands.", "f": ["Works in the terminal, web, desktop and mobile", "Multi-file changes and refactors", "Runs tests and fixes what fails", "Git commits and pull requests"], "b": "Changes that touch many files in an existing project.", "p": "Keep a CLAUDE.md file with your project rules."}, {"n": "Gemini", "u": "https://gemini.google.com/", "d": "gemini.google.com", "t": "Multimodal generation with Google Workspace integration.", "a": "Multimodal generation (text, images, audio, video via Veo/Flow), Google Workspace integration and quick browser prototyping.", "f": ["Understands text, images, audio and video", "Image and video generation", "Works with Gmail, Docs and Drive", "Canvas for drafting and previewing code"], "b": "Work that already lives in Google apps.", "p": "Ask it to use a specific Drive file as the source for your copy."}, {"n": "AI Studio", "u": "https://aistudio.google.com/", "d": "aistudio.google.com", "t": "Google's workbench for quick browser prototypes.", "a": "Google's browser workbench for trying Gemini models and prototyping quickly.", "f": ["Test prompts and compare settings", "Build small web apps from a prompt", "Get API keys", "Export starter code"], "b": "Prototypes and testing the Gemini API.", "p": "Keep API keys out of public HTML; call them through a server or Worker."}, {"n": "Flow", "u": "https://labs.google/flow", "d": "labs.google", "t": "Google's video creation tool built on Veo.", "a": "Google's AI filmmaking tool built on the Veo video models.", "f": ["Text and image to video", "Keep characters and style across shots", "Camera direction in prompts", "Assemble clips into scenes"], "b": "Short promo clips and hero background videos.", "p": "Describe subject, action, camera and lighting in that order."}, {"n": "ChatGPT", "u": "https://chatgpt.com/", "d": "chatgpt.com", "t": "All-rounder for copy, brainstorming, Deep Research, images and code.", "a": "Versatile all-rounder for conversion copy, brainstorming, Deep Research, image generation and coding.", "f": ["Deep Research reports with sources", "Image generation and editing", "Voice conversations", "Data analysis on uploaded files"], "b": "Headlines, offers, ideas and quick all-purpose help.", "p": "Ask for 10 headline options aimed at one specific customer."}, {"n": "Codex", "u": "https://chatgpt.com/codex", "d": "openai.com", "t": "OpenAI's coding agent.", "a": "OpenAI's coding agent, the coding side of ChatGPT.", "f": ["Edits code across a repository", "Runs tasks in the cloud", "Connects to GitHub", "Code review on pull requests"], "b": "Delegating well-defined coding tasks.", "p": "State how you will check that the task is done."}, {"n": "Grok", "u": "https://grok.com/", "d": "grok.com", "t": "Real-time X trend context.", "a": "Real-time X trend context, fast visual and video generation, and coding workflows.", "f": ["Searches live posts on X", "Web search", "Image understanding", "Grok Build for coding"], "b": "Spotting what people are talking about right now.", "p": "Check facts from social posts before publishing them."}, {"n": "Grok Imagine", "u": "https://grok.com/imagine", "d": "x.ai", "t": "Fast image and video generation.", "a": "Grok's fast image and video generator.", "f": ["Text to image", "Animate a still image", "Quick variations", "Several aspect ratios"], "b": "Social clips and rapid visual ideas.", "p": "Generate the still first, then animate the one you like."}, {"n": "Perplexity", "u": "https://www.perplexity.ai/", "d": "perplexity.ai", "t": "Fast, sourced web research before drafting content sites.", "a": "Fast, sourced web research before drafting content sites.", "f": ["Answers with numbered citations", "Follow-up questions in context", "Deeper research mode", "Spaces to organise topics"], "b": "Checking facts and market research for a client.", "p": "Open the cited sources before you quote a figure."}, {"n": "Gemini Notebook", "u": "https://notebooklm.google.com/", "d": "notebooklm.google.com", "t": "Formerly NotebookLM. Turns your docs, PDFs and notes into summaries and content angles.", "a": "Turns uploaded docs, PDFs and notes into summaries and content angles. Formerly NotebookLM.", "f": ["Answers grounded in your own sources", "Citations back to the passage", "Audio and video overviews", "Mind maps and study guides"], "b": "Digesting a client's brochures and documents.", "p": "Upload the client's material, then ask for five content angles."}]}, {"id": "build", "name": "App Builders", "sub": "Prompt to site, or “vibe coding”", "items": [{"n": "Lovable", "u": "https://lovable.dev/", "d": "lovable.dev", "t": "Design-led prompt-to-app builder with GitHub sync and hosted prototypes.", "a": "Design-led prompt-to-app builder with high one-shot accuracy, GitHub sync and hosted prototypes.", "f": ["Chat to build full web apps", "Visual editing of elements", "Supabase integration", "One-click publishing"], "b": "Good-looking MVPs to show a client fast.", "p": "Describe the screens and the style before the features."}, {"n": "Bolt", "u": "https://bolt.new/", "d": "bolt.new", "t": "Fast StackBlitz browser builder with two-way GitHub sync and portable code.", "a": "Fast StackBlitz browser builder with two-way GitHub sync and portable code.", "f": ["Runs the whole project in the browser", "Edit code directly", "Install npm packages", "Deploy from the editor"], "b": "Developers who want to see and keep the code.", "p": "Connect GitHub early so you always have a copy."}, {"n": "v0", "u": "https://v0.app/", "d": "v0.app", "t": "React/Tailwind UI components wired into Vercel deployments.", "a": "Generates sharp React/Tailwind UI components wired straight into Vercel deployments.", "f": ["Prompt or screenshot to UI", "shadcn/ui components", "Live preview", "Deploy to Vercel"], "b": "Polished React components and dashboards.", "p": "Upload a sketch or screenshot of your own design."}, {"n": "Replit", "u": "https://replit.com/", "d": "replit.com", "t": "Browser workspace with AI agent, terminal and database.", "a": "Full browser-based coding workspace with an AI agent, terminal and database.", "f": ["Agent builds and fixes apps", "Many programming languages", "Built-in hosting", "Real-time collaboration"], "b": "Apps that need a server and database without local setup.", "p": "Ask the agent for a plan before it builds."}, {"n": "Base44", "u": "https://base44.com/", "d": "base44.com", "t": "Prompt-to-app builder with backend scaffolding included.", "a": "Prompt-to-app builder with backend scaffolding included out of the box.", "f": ["Database and data models", "User login", "Built-in hosting", "Integrations"], "b": "Internal tools and simple business apps.", "p": "List your data (customers, bookings…) in the first prompt."}, {"n": "CatDoes", "u": "https://catdoes.com/", "d": "catdoes.com", "t": "Web and Expo mobile apps from chat.", "a": "Prompt-to-React/mobile builder for generating web and Expo mobile output from chat.", "f": ["Chat to build", "Expo / React Native mobile apps", "Web output", "Device preview"], "b": "Trying a mobile app idea quickly.", "p": "Test on a real phone, not only the preview."}]}, {"id": "design", "name": "Design & CMS", "sub": "Visual builders, stores and content sites", "items": [{"n": "Figma", "u": "https://www.figma.com/", "d": "figma.com", "t": "UI/UX mockups, prototyping, design systems and developer handoff.", "a": "Collaborative UI/UX mockup tool for prototyping, design systems and developer handoff.", "f": ["Real-time collaboration", "Clickable prototypes", "Components and variables", "Dev Mode for specs"], "b": "Agreeing on a design before writing code.", "p": "Make colours and type styles reusable from the start."}, {"n": "Framer", "u": "https://www.framer.com/", "d": "framer.com", "t": "Canvas builder for animated marketing sites with on-canvas AI editing.", "a": "Canvas-first builder for animated marketing sites and hosted landing pages with on-canvas AI editing.", "f": ["Design and publish in one place", "Scroll and hover animations", "Built-in CMS", "Responsive breakpoints"], "b": "Animated landing pages.", "p": "Start from one section and reuse it as a component."}, {"n": "Webflow", "u": "https://webflow.com/", "d": "webflow.com", "t": "Visual development with CSS-level control and a larger CMS.", "a": "Visual developer platform with granular CSS-level control and a heavier CMS for larger content sites.", "f": ["Visual box model, flex and grid", "CMS collections", "Interactions and animations", "Hosting included"], "b": "Content-heavy sites with many pages.", "p": "Learn classes first; it saves hours of restyling."}, {"n": "Wix", "u": "https://www.wix.com/", "d": "wix.com", "t": "All-in-one small-business builder with bookings and simple commerce.", "a": "All-in-one small-business builder offering drag-and-drop sites, bookings and simple commerce.", "f": ["Drag-and-drop editor", "AI site generator", "Bookings and payments", "App marketplace"], "b": "Owners who want to manage their own site.", "p": "Check the mobile view before publishing."}, {"n": "Squarespace", "u": "https://www.squarespace.com/", "d": "squarespace.com", "t": "Template-driven sites for small businesses.", "a": "All-in-one small-business builder with template-driven sites, bookings and simple commerce.", "f": ["Elegant templates", "Online store", "Appointment scheduling", "Email campaigns"], "b": "Portfolios, restaurants and service businesses.", "p": "Good photos matter more than the template."}, {"n": "WordPress", "u": "https://wordpress.org/", "d": "wordpress.org", "t": "Dominant open-source CMS.", "a": "Dominant open-source CMS, for when clients require it.", "f": ["Thousands of themes and plugins", "Block editor", "WooCommerce for shops", "Self-hosted and portable"], "b": "Blogs and sites a client's team will edit.", "p": "Keep plugins few and updated."}, {"n": "10Web", "u": "https://10web.io/", "d": "10web.io", "t": "AI-assisted WordPress building.", "a": "AI-assisted WordPress building and portability.", "f": ["AI site generation", "Recreate an existing site", "Managed WordPress hosting", "Speed optimisation"], "b": "Getting a WordPress site started quickly.", "p": "Review generated text and images before delivery."}, {"n": "Shopify", "u": "https://www.shopify.com/", "d": "shopify.com", "t": "Hosted e-commerce: stores, inventory and checkout.", "a": "Dedicated hosted e-commerce platform for stores, inventory and checkout.", "f": ["Product and stock management", "Secure checkout", "Themes and apps", "Online and in-person selling"], "b": "Real shops with many products.", "p": "For one or two products, a Stripe Payment Link may be enough."}]}, {"id": "code", "name": "Coding Agents", "sub": "Agents, editors and launchers", "items": [{"n": "Raycast", "u": "https://www.raycast.com/", "d": "raycast.com", "t": "Keyboard launcher with clipboard history, snippets, extensions and AI commands.", "a": "Keyboard-driven macOS launcher with clipboard history, snippets, window snapping, extensions and AI commands.", "f": ["Clipboard history", "Text snippets", "Window management", "Extension store"], "b": "Speeding up daily work on a Mac.", "p": "Save your most used prompts as snippets."}, {"n": "Cursor", "u": "https://cursor.com/", "d": "cursor.com", "t": "AI code editor built on VS Code.", "a": "AI-powered code editor built on VS Code for working directly on local files and repos.", "f": ["Smart autocomplete", "Agent for multi-file edits", "Chat with your codebase", "VS Code extensions"], "b": "Daily coding with AI beside you.", "p": "Point it at specific files to get better answers."}, {"n": "Codex CLI", "u": "https://github.com/openai/codex", "d": "github.com", "t": "OpenAI's terminal coding agent.", "a": "Terminal coding agent from OpenAI.", "f": ["Reads and edits local files", "Runs commands", "Approval modes", "Open source"], "b": "Coding from the terminal.", "p": "Commit before letting it edit."}, {"n": "OpenCode", "u": "https://opencode.ai/", "d": "opencode.ai", "t": "Open-source terminal coding agent.", "a": "Open-source terminal coding agent.", "f": ["Works with many model providers", "Local models possible", "Terminal interface", "Project-aware sessions"], "b": "Choosing your own AI model.", "p": "Compare two models on the same task."}, {"n": "Devin Desktop", "u": "https://devin.ai/", "d": "devin.ai", "t": "Autonomous development tool.", "a": "Autonomous development tool: an editor with agents, successor to Windsurf.", "f": ["Agents that take on whole tasks", "Code editor", "Manage several agents", "Devin cloud agent"], "b": "Handing off longer tasks.", "p": "Review the changes before merging."}, {"n": "Zed", "u": "https://zed.dev/", "d": "zed.dev", "t": "Fast code editor with AI agents.", "a": "Fast code editor with AI agents built in.", "f": ["Very quick, written in Rust", "Real-time collaboration", "AI agent panel", "Open source"], "b": "People who want a light, fast editor.", "p": "Try it on large files where other editors lag."}, {"n": "Cline", "u": "https://cline.bot/", "d": "cline.bot", "t": "Agent loop inside VS Code.", "a": "Open-source agent loop inside VS Code.", "f": ["Plan and Act modes", "Asks approval for changes", "Bring your own model key", "Uses terminal and browser"], "b": "Agent coding with close control.", "p": "Watch token spend when using your own API key."}]}, {"id": "media", "name": "Image, Video, Audio", "sub": "Generators and asset tools", "items": [{"n": "Midjourney", "u": "https://www.midjourney.com/", "d": "midjourney.com", "t": "Art direction, hero visuals and still-to-motion.", "a": "Aesthetic image generator for distinctive art direction, hero visuals and still-to-motion workflows.", "f": ["Strong artistic style", "Style references", "Variations and upscaling", "Animate images"], "b": "Hero images and mood boards.", "p": "Reuse one style reference for a consistent brand."}, {"n": "Runway", "u": "https://runwayml.com/", "d": "runwayml.com", "t": "Motion clips and storyboards.", "a": "Video-first generator for motion clips and storyboards.", "f": ["Text and image to video", "Edit existing footage", "Character performance tools", "Storyboarding"], "b": "Ads and cinematic clips.", "p": "Start from a strong still image."}, {"n": "Kling AI", "u": "https://klingai.com/", "d": "klingai.com", "t": "Video generation with audio-synced shots.", "a": "Video-first generator for motion clips and audio-synced shots.", "f": ["Text and image to video", "Realistic movement", "Generated sound and lip sync", "Start and end frames"], "b": "Clips with people and dialogue.", "p": "Keep each shot short with one clear action."}, {"n": "ElevenLabs", "u": "https://elevenlabs.io/", "d": "elevenlabs.io", "t": "Voiceovers, narration and sound effects.", "a": "Voiceovers, narration, sound effects and AI music generation.", "f": ["Natural voices in many languages", "Voice cloning with permission", "Dubbing", "Sound effects"], "b": "Spanish and English voiceovers.", "p": "Punctuation controls pacing."}, {"n": "Suno", "u": "https://suno.com/", "d": "suno.com", "t": "AI music generation.", "a": "AI music generation: songs and instrumentals from a prompt.", "f": ["Full songs with vocals", "Instrumentals", "Your own lyrics", "Many genres"], "b": "Jingles and background music.", "p": "Check your plan's commercial rights before client use."}, {"n": "Canva", "u": "https://www.canva.com/", "d": "canva.com", "t": "Templates, brand kits and social crops.", "a": "Template hub with brand kits and social crops.", "f": ["Thousands of templates", "Brand kit", "Resize for each network", "AI design tools"], "b": "Social posts and marketing material.", "p": "Set up one brand kit per client."}, {"n": "Adobe Firefly", "u": "https://firefly.adobe.com/", "d": "firefly.adobe.com", "t": "Asset generation designed for commercial use.", "a": "Commercially licensed asset generation from Adobe.", "f": ["Text to image", "Generative fill", "Video and audio tools", "Links with Photoshop and Express"], "b": "Assets where licensing matters.", "p": "Read the current usage terms for each model you pick."}]}, {"id": "infra", "name": "Infra & Hosting", "sub": "Backends, payments and static hosts", "items": [{"n": "Cloudflare", "u": "https://www.cloudflare.com/", "d": "cloudflare.com", "t": "Workers, Pages, Workers AI, AI Gateway, Vectorize, R2 and Zero Trust.", "a": "Edge compute, AI proxying, caching and rate limits, API key isolation and security.", "f": ["Workers and Pages", "Workers AI and AI Gateway", "Agents SDK and Vectorize", "R2 storage and Zero Trust"], "b": "Keeping API keys safe behind your static pages.", "p": "Put every AI call behind a Worker with a rate limit."}, {"n": "Vercel", "u": "https://vercel.com/", "d": "vercel.com", "t": "Frontend and React/Next.js hosting.", "a": "Frontend and React/Next.js hosting platform.", "f": ["Deploy on git push", "Preview URL per branch", "Serverless functions", "Custom domains"], "b": "Next.js and React sites.", "p": "Send clients the preview link for approval."}, {"n": "Supabase", "u": "https://supabase.com/", "d": "supabase.com", "t": "Postgres, authentication and storage.", "a": "Serverless Postgres, authentication and storage when a site needs state.", "f": ["Postgres database", "Login and user accounts", "File storage", "Realtime and Edge Functions"], "b": "Adding accounts or saved data to a site.", "p": "Turn on Row Level Security for every table."}, {"n": "Neon", "u": "https://neon.com/", "d": "neon.com", "t": "Serverless Postgres with branching.", "a": "Serverless Postgres with branching when a site needs state.", "f": ["Scales to zero", "Database branches", "Instant restore", "Authentication"], "b": "Databases for serverless apps.", "p": "Test schema changes on a branch first."}, {"n": "Stripe", "u": "https://stripe.com/payments/payment-links", "d": "stripe.com", "t": "Payment Links and Checkout for one-time unlocks.", "a": "Lightweight monetization and one-time payment unlocks through Payment Links and Checkout.", "f": ["Shareable payment links", "Hosted checkout", "Cards and wallets", "Subscriptions"], "b": "Selling from a static page without a backend.", "p": "Verify payment on a server before unlocking anything valuable."}, {"n": "GitHub Pages", "u": "https://pages.github.com/", "d": "github.com", "t": "Static hosting straight from a repo.", "a": "Fast, low-bloat static hosting for single-file HTML and PWA deployments.", "f": ["Publish from a repository", "HTTPS included", "Custom domains", "Version history"], "b": "Your single-file HTML apps.", "p": "Use relative paths so a subfolder works."}, {"n": "Netlify", "u": "https://www.netlify.com/", "d": "netlify.com", "t": "Static hosting and deploys.", "a": "Fast, low-bloat static hosting for single-file HTML and PWA deployments.", "f": ["Drag-and-drop deploy", "Deploy from Git", "Forms handling", "Serverless functions"], "b": "Client sites with a contact form.", "p": "Drag a folder onto Netlify Drop to share a draft."}, {"n": "Surge", "u": "https://surge.sh/", "d": "surge.sh", "t": "Publish static files from the command line.", "a": "Fast, low-bloat static hosting from the command line.", "f": ["One command: surge", "Custom domains", "Free subdomain", "No configuration"], "b": "Throwaway previews and demos.", "p": "Add a CNAME file to keep the same address."}]}];
+function $(id){return document.getElementById(id)}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* sound */
+var on=store('aigrid-sound')==='on',ctx;
+function tone(f,d,delay,vol){
+  if(!on)return;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();
+  var t=ctx.currentTime+(delay||0),o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.35,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.05,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.02);
+}
+function click(){tone(660,.09);tone(990,.14,.07)}
+
+/* tiles */
+var dlg=$('dlg'),sections=[],n=0;
+DATA.forEach(function(c){
+  var s=el('section'),g=el('div','grid'),tiles=[];s.id=c.id;
+  s.appendChild(el('h2','',c.name));s.appendChild(el('p','sub',c.sub));s.appendChild(g);
+  c.items.forEach(function(it,i){
+    var w=el('div','tile'),a=el('a','cell'),ico=el('span','ico'),img=new Image();
+    w.style.setProperty('--i',i);a.href=it.u;a.target='_blank';a.rel='noopener';a.title=it.t;
+    ico.appendChild(el('i','',it.n.charAt(0).toUpperCase()));
+    img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';
+    img.onload=function(){if(img.naturalWidth>16)img.className='ok'};
+    img.src='https://www.google.com/s2/favicons?sz=128&domain='+it.d;
+    ico.appendChild(img);a.appendChild(ico);a.appendChild(el('span','',it.n));
+    a.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')tone(520+(i%5)*70,.09,0,.035)});
+    a.addEventListener('pointerdown',click);
+    var b=el('button','info');b.type='button';b.setAttribute('aria-label','About '+it.n);b.appendChild(el('span','','i'));
+    b.onclick=function(){$('dName').textContent=it.n;$('dCat').textContent=c.name;$('dText').textContent=it.a;$('dMore').hidden=false;
+      $('dFeat').textContent='';it.f.forEach(function(f){$('dFeat').appendChild(el('li','',f))});$('dBest').textContent=it.b;$('dTip').textContent=it.p;$('dGo').href=it.u;click();
+      if(dlg.showModal){dlg.showModal();dlg.scrollTop=0}else alert(it.n+': '+it.a)};
+    w.appendChild(a);w.appendChild(b);g.appendChild(w);n++;
+    tiles.push({el:w,key:(it.n+' '+it.t+' '+it.a+' '+it.f.join(' ')+' '+it.b+' '+c.name+' '+c.sub).toLowerCase()});
+  });
+  $('main').appendChild(s);sections.push({el:s,id:c.id,tiles:tiles});
+});
+
+/* search + category filter */
+var cat='all';
+function filter(){
+  var q=$('q').value.trim().toLowerCase(),total=0;
+  sections.forEach(function(s){
+    var shown=0;
+    s.tiles.forEach(function(t){var ok=(cat==='all'||cat===s.id)&&t.key.indexOf(q)>-1;t.el.hidden=!ok;if(ok)shown++});
+    s.el.hidden=!shown;total+=shown;
+  });
+  $('none').hidden=total>0;
+}
+[{id:'all',name:'All '+n}].concat(DATA).forEach(function(c){
+  var b=el('button','chip',c.name);b.type='button';b.setAttribute('aria-pressed',c.id===cat);
+  b.onclick=function(){cat=c.id;[].forEach.call($('chips').children,function(x){x.setAttribute('aria-pressed',x===b)});click();filter();window.scrollTo(0,0)};
+  $('chips').appendChild(b);
+});
+$('q').addEventListener('input',filter);
+$('dClose').onclick=function(){dlg.close()};
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+/* display mode */
+var modes=['color','amber','green'],names={color:'Color',amber:'Amber',green:'Green'},H=document.documentElement,cur=H.getAttribute('data-theme')||'color';
+function theme(m){cur=m;H.setAttribute('data-theme',m);H.classList.toggle('mono',m!=='color');$('theme').textContent='◐ '+names[m];
+  document.querySelector('meta[name="theme-color"]').setAttribute('content',m==='color'?'#ffffff':'#000000');store('aigrid-theme',m)}
+theme(cur);$('theme').onclick=function(){theme(modes[(modes.indexOf(cur)+1)%3]);click()};
+
+function soundUI(){$('sound').setAttribute('aria-pressed',on);$('sound').textContent=on?'🔊 Sound on':'🔇 Sound off'}
+soundUI();$('sound').onclick=function(){on=!on;store('aigrid-sound',on?'on':'off');soundUI();click()};
+
+/* install */
+var btn=$('install'),deferred=null;
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.hidden=false});
+window.addEventListener('appinstalled',function(){btn.hidden=true});
+if(ios&&!standalone)btn.hidden=false;
+btn.onclick=function(){
+  if(deferred){deferred.prompt();deferred=null;btn.hidden=true}
+  else{$('dName').textContent='Install Gridy';$('dText').textContent='Tap the Share button, then “Add to Home Screen”.';$('dGo').hidden=true;$('dCat').textContent='';$('dMore').hidden=true;dlg.showModal()}
+};
+dlg.addEventListener('close',function(){$('dGo').hidden=false});
+
+if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+})();
+</script>
+</body>
+</html>
