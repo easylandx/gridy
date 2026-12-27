@@ -1,6 +1,6 @@
 /* Gridy service worker: network first, cache as offline fallback */
-const CACHE = 'aigrid-v6';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'favicon.png', 'icon-maskable-512.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const CACHE = 'aigrid-v7';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'favicon.ico', 'icon-maskable-192.png', 'favicon.png', 'icon-maskable-512.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
