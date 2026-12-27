@@ -110,12 +110,24 @@ html[data-theme="green"] .ico img{filter:grayscale(1) sepia(1) saturate(5) hue-r
 .tools>*:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 @media(max-width:420px){.tools{gap:6px}.tools>*{width:38px;height:38px}}
 @media(max-width:340px){.top h1{font-size:28px}.top h1 .logo{width:32px;height:32px}.tools>*{width:32px;height:32px}}
+#helpTools h4{font-size:15px;margin:14px 0 2px}
+#helpTools p{margin:0 0 4px;font-size:14px}
+#helpTools summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--violet);padding:6px 0}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C32H6BV2R3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C32H6BV2R3');
+</script>
+<style>.home{display:inherit;align-items:inherit;gap:inherit;color:inherit;text-decoration:none}</style>
 </head>
 <body>
 <div class="page">
   <header>
-    <div class="top"><h1><svg viewBox="0 0 256 256" class="logo" aria-hidden="true"><rect width="256" height="256" rx="58" fill="#2563eb"/><g transform="translate(128 128) scale(1) translate(-128 -128)"><g fill="#fff"><rect x="48" y="48" width="74" height="74" rx="24"/><rect x="134" y="48" width="74" height="74" rx="24"/></g><g fill="#1d1d2b"><circle cx="91" cy="79" r="14"/><circle cx="177" cy="79" r="14"/><rect x="48" y="134" width="160" height="74" rx="37"/></g><path d="M96 162Q128 186 160 162" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g></svg><b>Gridy</b></h1><div class="tools"><button type="button" id="uilang"></button><a id="share" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><button type="button" id="about" aria-haspopup="dialog">i</button></div></div>
+    <div class="top"><h1><a class="home" href="https://easylandx.github.io/gridy/"><svg viewBox="0 0 256 256" class="logo" aria-hidden="true"><rect width="256" height="256" rx="58" fill="#2563eb"/><g transform="translate(128 128) scale(1) translate(-128 -128)"><g fill="#fff"><rect x="48" y="48" width="74" height="74" rx="24"/><rect x="134" y="48" width="74" height="74" rx="24"/></g><g fill="#1d1d2b"><circle cx="91" cy="79" r="14"/><circle cx="177" cy="79" r="14"/><rect x="48" y="134" width="160" height="74" rx="37"/></g><path d="M96 162Q128 186 160 162" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g></svg><b>Gridy</b></a></h1><div class="tools"><button type="button" id="uilang"></button><a id="share" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><button type="button" id="about" aria-haspopup="dialog">i</button></div></div>
     <input class="search" id="q" type="search" placeholder="Search tools, e.g. video, hosting…" aria-label="Search tools" autocomplete="off">
     <nav class="chips" id="chips" aria-label="Categories"></nav>
   </header>
@@ -130,7 +142,7 @@ html[data-theme="green"] .ico img{filter:grayscale(1) sepia(1) saturate(5) hue-r
 </div>
 <dialog id="help" aria-labelledby="helpT">
   <h2 id="helpT"></h2><p id="helpP"></p>
-  <article><ul id="helpL"></ul></article>
+  <article><ul id="helpL"></ul><section id="helpTools"></section></article>
   <div><button class="pill" type="button" id="helpX"></button></div>
 </dialog>
 <dialog id="dlg" aria-labelledby="dName">
@@ -222,7 +234,7 @@ fill();
 $('dClose').onclick=function(){dlg.close()};
 dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 
-var lang='en',T={"en": {"ph": "Search tools, e.g. video, hosting…", "search": "Search tools", "cats": "Categories", "none": "No tools match. Try a shorter word.", "feat": "Key features", "best": "Best for", "tip": "Tip", "open": "Open", "close": "Close", "all": "All", "color": "Color", "amber": "Amber", "green": "Green", "son": "🔊 Sound on", "soff": "🔇 Sound off", "install": "Install app", "itit": "Install Gridy", "itxt": "Tap the Share button, then “Add to Home Screen”.", "about": "About ", "share": "Share on WhatsApp", "shtext": "Your AI tools in one grid, with Gridy:", "how": "How Gridy works", "intro": "Gridy puts your AI tools in one grid, so each one is a tap away.", "help": ["Tap a tile to open the tool.", "Tap the ⓘ on a tile for features, best uses and a tip.", "Search by name or task, or pick a category.", "Use the flag to switch between English and Spanish.", "Change the colour mode and sound at the bottom.", "Add Gridy to your home screen to use it as an app."]}, "es": {"ph": "Busca: vídeo, alojamiento…", "search": "Buscar herramientas", "cats": "Categorías", "none": "Prueba con una palabra más corta.", "feat": "Funciones principales", "best": "Ideal para", "tip": "Consejo", "open": "Abrir", "close": "Cerrar", "all": "Todo", "color": "Color", "amber": "Ámbar", "green": "Verde", "son": "🔊 Sonido activado", "soff": "🔇 Sonido apagado", "install": "Instalar app", "itit": "Instalar Gridy", "itxt": "Toca el botón Compartir y después «Añadir a pantalla de inicio».", "about": "Información sobre ", "share": "Compartir por WhatsApp", "shtext": "Tus herramientas de IA en una cuadrícula, con Gridy:", "how": "Cómo funciona Gridy", "intro": "Gridy reúne tus herramientas de IA en una cuadrícula, cada una a un toque.", "help": ["Toca una tarjeta para abrir la herramienta.", "Toca la ⓘ de una tarjeta para ver funciones, usos ideales y un consejo.", "Busca por nombre o tarea, o elige una categoría.", "Usa la bandera para cambiar entre español e inglés.", "Cambia el modo de color y el sonido abajo.", "Añade Gridy a tu pantalla de inicio para usarlo como app."]}};
+var lang='en',T={"en": {"ph": "Search tools, e.g. video, hosting…", "search": "Search tools", "cats": "Categories", "none": "No tools match. Try a shorter word.", "feat": "Key features", "best": "Best for", "tip": "Tip", "open": "Open", "close": "Close", "all": "All", "color": "Color", "amber": "Amber", "green": "Green", "son": "🔊 Sound on", "soff": "🔇 Sound off", "install": "Install app", "itit": "Install Gridy", "itxt": "Tap the Share button, then “Add to Home Screen”.", "about": "About ", "share": "Share on WhatsApp", "shtext": "Your AI tools in one grid, with Gridy:", "how": "How Gridy works", "more": "Features, best for and tip", "intro": "Gridy puts your AI tools in one grid, so each one is a tap away.", "help": ["Tap a tile to open the tool.", "Tap the ⓘ on a tile for features, best uses and a tip.", "Search by name or task, or pick a category.", "Use the flag to switch between English and Spanish.", "Change the colour mode and sound at the bottom.", "Add Gridy to your home screen to use it as an app.", "Gridy uses Google Analytics, which sets cookies, to count visits."]}, "es": {"ph": "Busca: vídeo, alojamiento…", "search": "Buscar herramientas", "cats": "Categorías", "none": "Prueba con una palabra más corta.", "feat": "Funciones principales", "best": "Ideal para", "tip": "Consejo", "open": "Abrir", "close": "Cerrar", "all": "Todo", "color": "Color", "amber": "Ámbar", "green": "Verde", "son": "🔊 Sonido activado", "soff": "🔇 Sonido apagado", "install": "Instalar app", "itit": "Instalar Gridy", "itxt": "Toca el botón Compartir y después «Añadir a pantalla de inicio».", "about": "Información sobre ", "share": "Compartir por WhatsApp", "shtext": "Tus herramientas de IA en una cuadrícula, con Gridy:", "more": "Funciones, ideal para y consejo", "how": "Cómo funciona Gridy", "intro": "Gridy reúne tus herramientas de IA en una cuadrícula, cada una a un toque.", "help": ["Toca una tarjeta para abrir la herramienta.", "Toca la ⓘ de una tarjeta para ver funciones, usos ideales y un consejo.", "Busca por nombre o tarea, o elige una categoría.", "Usa la bandera para cambiar entre español e inglés.", "Cambia el modo de color y el sonido abajo.", "Añade Gridy a tu pantalla de inicio para usarlo como app.", "Gridy usa Google Analytics, que instala cookies, para contar las visitas."]}};
 /* display mode */
 var modes=['color','amber','green'],names={color:'Color',amber:'Amber',green:'Green'},H=document.documentElement,cur=H.getAttribute('data-theme')||'color';
 function theme(m){cur=m;H.setAttribute('data-theme',m);H.classList.toggle('mono',m!=='color');$('theme').textContent='◐ '+T[lang][m];
@@ -279,6 +291,19 @@ function applyLang(l){
   $('about').title=x.how;$('about').setAttribute('aria-label',x.how);
   $('helpT').textContent=x.how;$('helpP').textContent=x.intro;$('helpX').textContent=x.close;
   $('helpL').textContent='';x.help.forEach(function(h){$('helpL').appendChild(el('li','',h))});
+  /* every tool, explained with the same text as its i button */
+  var box=$('helpTools');box.textContent='';
+  sections.forEach(function(s){
+    box.appendChild(el('h3','',s.c.name));
+    s.tiles.forEach(function(t){
+      var it=t.it,d=el('details'),u=el('ul');
+      box.appendChild(el('h4','',it.n));box.appendChild(el('p','',it.a));
+      d.appendChild(el('summary','',x.more));
+      it.f.forEach(function(f){u.appendChild(el('li','',f))});d.appendChild(u);
+      d.appendChild(el('p','',x.best+': '+it.b));d.appendChild(el('p','',x.tip+': '+it.p));
+      box.appendChild(d);
+    });
+  });
   filter();
 }
 $('uilang').onclick=function(){applyLang(lang==='es'?'en':'es');store('gridy-lang',lang);click()};
