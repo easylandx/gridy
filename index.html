@@ -110,6 +110,16 @@ html[data-theme="green"] .ico img{filter:grayscale(1) sepia(1) saturate(5) hue-r
 .tools>*:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 @media(max-width:420px){.tools{gap:6px}.tools>*{width:38px;height:38px}}
 @media(max-width:340px){.top h1{font-size:28px}.top h1 .logo{width:32px;height:32px}.tools>*{width:32px;height:32px}}
+dialog .demos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:0 0 20px}
+#demo,#quick{height:46px;padding:0 24px;border-radius:999px;border:2px solid #14122b;background:#fff01f;color:#14122b;font:700 17px "Space Grotesk",system-ui,sans-serif;cursor:pointer;box-shadow:0 0 10px #fff01f,0 0 24px #fff01f}
+#tour{position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:640px;margin:0 auto;max-height:46vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:2px solid var(--violet);border-bottom:0;border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 -12px 34px -14px rgba(60,40,160,.5);padding-bottom:env(safe-area-inset-bottom,0px)}
+.track{height:5px;flex:none;background:var(--line)}.track span{display:block;height:100%;background:#fff01f}
+#tBody{overflow-y:auto;padding:12px 18px;min-height:0;font-size:14px;line-height:1.45}
+.thead{display:flex;align-items:center;gap:12px;margin-bottom:8px}.thead small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--violet)}
+#tIco{flex:none}#tIco .ico{display:grid}#tMore p{margin-top:8px}
+.tbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 10px 10px;border-top:1px solid var(--line);flex:none}
+.tbtns>*{height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--violet);background:var(--bg);color:var(--ink);font:600 13px "Space Grotesk",system-ui,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.cell.lit,.lit{outline:4px solid #fff01f!important;outline-offset:1px;box-shadow:0 0 0 7px rgba(20,18,43,.35),0 0 30px 10px #fff01f!important}
 #helpTools h4{font-size:15px;margin:14px 0 2px}
 #helpTools p{margin:0 0 4px;font-size:14px}
 #helpTools summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--violet);padding:6px 0}
@@ -146,9 +156,16 @@ html[data-theme="green"] .ico img{filter:grayscale(1) sepia(1) saturate(5) hue-r
 </div>
 <dialog id="help" aria-labelledby="helpT">
   <h2 id="helpT"></h2><p id="helpP"></p>
+  <p class="demos"><button type="button" id="demo">▶ Demo</button><button type="button" id="quick">⚡ Quick demo</button></p>
   <article><ul id="helpL"></ul><section id="helpTools"></section></article>
   <div><button class="pill" type="button" id="helpX"></button></div>
 </dialog>
+<aside id="tour" hidden>
+  <div class="track"><span id="tBar"></span></div>
+  <div id="tBody"><div class="thead"><span id="tIco"></span><div><small id="tSmall"></small><h2 id="tName"></h2></div></div>
+    <p id="tText" aria-live="off"></p><div id="tMore"></div></div>
+  <div class="tbtns"><button type="button" id="tPrev"></button><button type="button" id="tPlay"></button><button type="button" id="tNext"></button><button type="button" id="tSkip"></button><a id="tOpen" target="_blank" rel="noopener"></a><button type="button" id="tStop"></button></div>
+</aside>
 <dialog id="dlg" aria-labelledby="dName">
   <small id="dCat"></small><h2 id="dName"></h2><p id="dText"></p>
   <article id="dMore"><h3 id="hFeat">Key features</h3><ul id="dFeat"></ul><h3 id="hBest">Best for</h3><p id="dBest"></p><h3 id="hTip">Tip</h3><p id="dTip"></p></article>
@@ -315,6 +332,117 @@ $('about').onclick=function(){click();$('help').showModal();$('help').scrollTop=
 $('helpX').onclick=function(){$('help').close()};
 $('help').addEventListener('click',function(e){if(e.target===$('help'))$('help').close()});
 applyLang(store('gridy-lang')||(/^es/i.test(navigator.language)?'es':'en'));
+
+/* spoken demo: walks through every tool */
+var D={en:{demo:'▶ Demo',label:'Gridy demo',tool:'Tool',of:'of',pause:'❚❚ Pause',play:'▶ Play',prev:'Back',next:'Next',skip:'Next category',stop:'Stop',open:'Open site',
+    nov:'This browser has no voice, so the demo shows the text only.',cat:'Category',
+    intro:['Welcome to Gridy','Your AI tools in one grid. Here is every tool, one by one.'],end:['End of the demo','You have seen every tool. Tap any tile to open its site.']},
+  es:{demo:'▶ Demo',label:'Demo de Gridy',tool:'Herramienta',of:'de',pause:'❚❚ Pausa',play:'▶ Seguir',prev:'Atrás',next:'Siguiente',skip:'Otra categoría',stop:'Parar',open:'Abrir web',
+    nov:'Este navegador no tiene voz, así que la demo solo muestra el texto.',cat:'Categoría',
+    intro:['Te damos la bienvenida a Gridy','Tus herramientas de IA en una cuadrícula. Estas son todas las herramientas, una a una.'],end:['Fin de la demo','Ya has visto todas las herramientas. Toca cualquier casilla para abrir su web.']}};
+var QUICK={"ChatGPT": ["Headlines, ideas and quick help.", "Titulares, ideas y ayuda rápida."], "Claude": ["Landing page copy, documents and single-file apps.", "Textos para landings, documentos y apps de un solo archivo."], "Gemini": ["Work that lives in Google apps.", "Trabajar con las apps de Google."], "Microsoft Copilot": ["Windows, Edge and Microsoft 365 users.", "Quienes usan Windows, Edge o Microsoft 365."], "Perplexity": ["Checking facts and market research.", "Comprobar datos y estudiar el mercado."], "Gemini Notebook": ["Digesting brochures and documents.", "Resumir folletos y documentos."], "Grok": ["Spotting what people are talking about.", "Saber de qué habla la gente."], "Mistral Vibe": ["People who prefer a European provider.", "Quienes prefieren un proveedor europeo."], "DeepSeek": ["Free help with reasoning and code.", "Ayuda gratis para razonar y programar."], "AI Studio": ["Prototypes and testing the Gemini API.", "Prototipos y pruebas de la API de Gemini."], "Lovable": ["Good-looking first versions, fast.", "Primeras versiones vistosas y rápidas."], "Bolt": ["Developers who want to keep the code.", "Desarrolladores que quieren quedarse el código."], "v0": ["Polished React components and dashboards.", "Componentes y paneles de React bien acabados."], "Replit": ["Apps with a server and database, no setup.", "Apps con servidor y base de datos, sin instalar nada."], "Base44": ["Internal tools and simple business apps.", "Herramientas internas y apps sencillas de empresa."], "CatDoes": ["Trying a mobile app idea.", "Probar una idea de app móvil."], "Figma": ["Agreeing on a design before coding.", "Acordar el diseño antes de programar."], "Google Stitch": ["Trying a design before building it.", "Probar un diseño antes de construirlo."], "Framer": ["Animated landing pages.", "Landings animadas."], "Webflow": ["Content-heavy sites with many pages.", "Webs con mucho contenido y muchas páginas."], "Wix": ["Owners who manage their own site.", "Dueños que gestionan su propia web."], "Squarespace": ["Portfolios, restaurants and services.", "Portfolios, restaurantes y servicios."], "WordPress": ["Blogs and sites a team will edit.", "Blogs y webs que editará un equipo."], "10Web": ["Starting a WordPress site quickly.", "Empezar rápido una web en WordPress."], "Shopify": ["Shops with many products.", "Tiendas con muchos productos."], "Gamma": ["A first draft of a presentation.", "Un primer borrador de presentación."], "Claude Code": ["Changes across many files.", "Cambios en muchos archivos."], "Codex": ["Delegating well-defined coding tasks.", "Delegar tareas de código bien definidas."], "Codex CLI": ["Coding from the terminal.", "Programar desde la terminal."], "GitHub Copilot": ["Coding in VS Code with GitHub.", "Programar en VS Code con GitHub."], "Antigravity": ["Building apps with agents.", "Crear apps con agentes."], "Cursor": ["Daily coding with AI beside you.", "Programar a diario con la IA al lado."], "OpenCode": ["Choosing your own AI model.", "Elegir tu propio modelo de IA."], "Devin Desktop": ["Handing off longer tasks.", "Delegar tareas largas."], "Zed": ["A light, fast editor.", "Un editor ligero y rápido."], "Cline": ["Agent coding with close control.", "Programar con agentes sin perder el control."], "Raycast": ["Speeding up daily work on a Mac.", "Agilizar el trabajo diario en Mac."], "Midjourney": ["Hero images and mood boards.", "Imágenes de portada y paneles de inspiración."], "Adobe Firefly": ["Images where licensing matters.", "Imágenes cuando importa la licencia."], "Canva": ["Social posts and marketing material.", "Publicaciones y material de marketing."], "Grok Imagine": ["Social clips and quick visual ideas.", "Clips para redes e ideas visuales rápidas."], "Runway": ["Ads and cinematic clips.", "Anuncios y clips de estilo cinematográfico."], "Kling AI": ["Clips with people and dialogue.", "Clips con personas y diálogos."], "Flow": ["Short promo and background videos.", "Vídeos promocionales cortos y de fondo."], "Clipchamp": ["Short social videos and tutorials.", "Vídeos cortos para redes y tutoriales."], "ElevenLabs": ["Spanish and English voiceovers.", "Locuciones en español e inglés."], "Suno": ["Jingles and background music.", "Sintonías y música de fondo."], "Cloudflare": ["Keeping API keys safe.", "Proteger las claves de API."], "Vercel": ["Next.js and React sites.", "Webs en Next.js y React."], "Supabase": ["Adding accounts or saved data.", "Añadir cuentas o guardar datos."], "Neon": ["Databases for serverless apps.", "Bases de datos para apps sin servidor."], "Stripe": ["Taking payments without a backend.", "Cobrar sin montar un servidor."], "GitHub Pages": ["Simple static sites and web apps.", "Webs estáticas y apps web sencillas."], "Netlify": ["Business sites with a contact form.", "Webs de negocios con formulario de contacto."], "Surge": ["Temporary previews and demos.", "Vistas previas y demos temporales."]},quick=false,
+  QT={en:{btn:'⚡ Quick demo',intro:'Here\'s what each tool is best for.',end:['That\'s Gridy','Tap any tile to open it.']},
+    es:{btn:'⚡ Demo rápida',intro:'Para qué va mejor cada herramienta.',end:['Esto es Gridy','Toca cualquier casilla para abrirla.']}};
+var synth=window.speechSynthesis&&window.SpeechSynthesisUtterance?window.speechSynthesis:null,
+  steps=[],at=0,part=0,paused=false,run=0,wait=0,lit=null,utter=null,panel=$('tour');
+if(synth)synth.getVoices();
+function build(){
+  var x=D[lang],q=QT[lang];steps=[{title:x.intro[0],text:quick?q.intro:x.intro[1]}];
+  var k=0;
+  sections.forEach(function(s,si){
+    s.tiles.forEach(function(t,i){
+      var it=t.it;k++;
+      steps.push({target:t.a,tile:t,sec:si,small:x.tool+' '+k+' '+x.of+' '+n+' · '+s.c.name,title:it.n,text:quick?QUICK[it.n][lang==='es'?1:0]:it.a,
+        more:quick?[]:[T[lang].best+': '+it.b.replace(/[.]?$/,'.')],
+        lead:i?'':(quick?'':x.cat+': ')+s.c.name+'.'});
+    });
+  });
+  var end=quick?q.end:x.end;steps.push({title:end[0],text:end[1]});
+}
+/* short chunks: some browsers cut long utterances off */
+function chunks(st){
+  var out=[];
+  [st.lead,st.title+'.',st.text].concat(st.more||[]).forEach(function(s){
+    if(!s)return;
+    var cur='';
+    s.split(/([.!?;:,]\s+)/).forEach(function(b){if(cur.length+b.length>160&&cur.trim()){out.push(cur.trim());cur=''}cur+=b});
+    if(cur.trim())out.push(cur.trim());
+  });
+  return out;
+}
+function quiet(){run++;clearTimeout(wait);if(synth)synth.cancel()}
+function say(){
+  quiet();if(paused)return;
+  var mine=run,list=chunks(steps[at]),text=list[part],done=false;
+  function next(){
+    if(done||mine!==run)return;done=true;clearTimeout(wait);
+    if(++part<list.length)say();else if(at<steps.length-1)go(at+1);else{paused=true;labels()}
+  }
+  if(!synth){wait=setTimeout(next,1200+text.length*60);return}
+  utter=new SpeechSynthesisUtterance(text);
+  var want=lang==='es'?'es-ES':'en-GB',all=synth.getVoices();
+  function norm(v){return v.lang.replace('_','-')}
+  var voice=all.filter(function(v){return norm(v)===want})[0]||all.filter(function(v){return norm(v).indexOf(lang)===0})[0];
+  utter.rate=1.15;utter.lang=voice?voice.lang:want;if(voice)utter.voice=voice;
+  utter.onend=next;
+  utter.onerror=function(){if(mine!==run)return;clearTimeout(wait);wait=setTimeout(next,1200+text.length*60)};
+  synth.speak(utter);
+  wait=setTimeout(next,5000+text.length*130); /* in case the end event never arrives */
+}
+function light(e){if(lit)lit.classList.remove('lit');lit=e||null;if(lit)lit.classList.add('lit')}
+function place(){
+  var st=steps[at],e=st.target,head=document.querySelector('header'),ph=panel.offsetHeight;
+  if(!e){window.scrollTo(0,0);return}
+  var r=e.getBoundingClientRect(),hh=head.offsetHeight,room=innerHeight-hh-ph;
+  window.scrollTo({top:r.top+scrollY-hh-Math.max(8,(room-r.height)/2),behavior:'smooth'});
+}
+function labels(){
+  var x=D[lang];$('tPlay').textContent=paused?x.play:x.pause;$('tPrev').textContent=x.prev;$('tNext').textContent=x.next;
+  $('tSkip').textContent=x.skip;$('tStop').textContent=x.stop;$('tOpen').textContent=x.open;panel.setAttribute('aria-label',x.label);
+}
+function show(){
+  var st=steps[at],x=D[lang];
+  $('tSmall').textContent=st.small||x.label;$('tName').textContent=st.title;$('tText').textContent=st.text;
+  var box=$('tMore');box.textContent='';(st.more||[]).forEach(function(m){box.appendChild(el('p','',m))});
+  if(!synth)box.appendChild(el('p','',x.nov));
+  var ic=$('tIco');ic.textContent='';ic.hidden=!st.tile;if(st.tile)ic.appendChild(st.tile.a.querySelector('.ico').cloneNode(true));
+  $('tOpen').hidden=!st.tile;if(st.tile)$('tOpen').href=st.tile.it.u;
+  $('tBar').style.width=(at+1)/steps.length*100+'%';$('tBody').scrollTop=0;
+  labels();light(st.target);
+  document.body.style.paddingBottom=panel.offsetHeight+'px';place();
+}
+function go(i){at=Math.max(0,Math.min(steps.length-1,i));part=0;show();say()}
+function stop(){quiet();light();panel.hidden=true;document.body.style.paddingBottom=''}
+function start(fast){
+  quick=fast;
+  $('help').close();$('q').value='';cat='all';
+  [].forEach.call($('chips').children,function(b,i){b.setAttribute('aria-pressed',!i)});filter();
+  build();paused=false;panel.hidden=false;go(0);
+}
+$('demo').onclick=function(){start(false)};
+$('quick').onclick=function(){start(true)};
+$('tPlay').onclick=function(){
+  if(paused&&at===steps.length-1){paused=false;go(0);return}
+  paused=!paused;labels();if(paused)quiet();else say();
+};
+$('tPrev').onclick=function(){go(at-1)};
+$('tNext').onclick=function(){go(at+1)};
+$('tSkip').onclick=function(){
+  var now=steps[at].sec,i=at+1;
+  while(i<steps.length-1&&(steps[i].sec===undefined||steps[i].sec===now))i++;
+  go(i);
+};
+$('tStop').onclick=stop;
+$('tOpen').onclick=function(){paused=true;labels();quiet()};
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden&&!document.querySelector('dialog[open]'))stop()});
+addEventListener('pagehide',quiet);
+/* switching language mid-demo restarts the current step in that language */
+function relang(){
+  $('demo').textContent=D[lang].demo;$('quick').textContent=QT[lang].btn;
+  if(!panel.hidden){build();go(at)}
+}
+relang();
+$('uilang').addEventListener('click',relang);
 
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 })();
