@@ -1,5 +1,5 @@
 /* Gridy service worker: network first, cache as offline fallback */
-const CACHE = 'aigrid-v17';
+const CACHE = 'aigrid-v18';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'favicon.ico', 'icon-maskable-192.png', 'favicon.png', 'icon-maskable-512.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
